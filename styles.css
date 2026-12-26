@@ -2049,8 +2049,14 @@ a {
 }
 
 /* ===================================================
-   RESPONSIVE
+   RESPONSIVE — Tablet & Mobile Polish
    =================================================== */
+@media (hover: none) and (pointer: coarse) {
+  .spotlight-cursor {
+    display: none;
+  }
+}
+
 @media (max-width: 1024px) {
   .lookbook-grid,
   .blue-spread-grid,
@@ -2078,45 +2084,495 @@ a {
 }
 
 @media (max-width: 720px) {
+  .site-header {
+    padding: 14px 16px;
+  }
+  .site-header.scrolled {
+    padding: 12px 16px;
+  }
+  .nav-brand {
+    font-size: 0.84rem;
+    letter-spacing: 0.05em;
+  }
   .nav-links {
     display: none;
   }
-  .menu-toggle {
-    display: flex;
+  .nav-right {
+    gap: 8px;
+  }
+  .cart-btn {
+    padding: 7px 10px 7px 12px;
+    gap: 6px;
   }
   .cart-btn-txt {
     display: none;
   }
-  .hero-bottom-bar {
-    flex-direction: column;
-    align-items: flex-start;
+  .menu-toggle {
+    display: flex;
+    width: 38px;
+    height: 38px;
   }
-  .hero-cta-cluster {
-    align-items: flex-start;
+  .menu-toggle[aria-expanded="true"] span:first-child {
+    transform: translateY(3.75px) rotate(45deg);
+  }
+  .menu-toggle[aria-expanded="true"] span:last-child {
+    transform: translateY(-3.75px) rotate(-45deg);
+  }
+  .overlay-menu {
+    padding: 88px 24px 32px;
+    gap: 14px;
+  }
+  .overlay-menu a {
+    font-size: clamp(1.35rem, 6.2vw, 2rem);
+    padding-bottom: 12px;
+  }
+
+  /* Hero Mobile */
+  .hero {
+    min-height: 100svh;
+    padding: 82px 18px 28px;
+    gap: 18px;
+  }
+  .hero-meta-top {
+    font-size: 0.58rem;
+    letter-spacing: 0.14em;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .giant-line {
+    font-size: clamp(3.6rem, 21vw, 7.5rem);
+  }
+  .line-left {
+    transform: translateX(-4%);
+  }
+  .line-right {
+    transform: translateX(4%);
+  }
+  .hero-stage {
+    width: 100%;
+    max-width: 340px;
+    margin: 6px auto;
+  }
+  .hero-poster {
+    width: 100%;
+    aspect-ratio: 3 / 3.9;
+    border-radius: 20px;
+  }
+  .poster-frame-caption {
+    padding: 12px;
+    font-size: 0.56rem;
+    letter-spacing: 0.1em;
+    gap: 8px;
   }
   .rotating-seal {
-    right: -14px;
-    bottom: 18px;
-    width: 96px;
-    height: 96px;
+    right: 8px;
+    bottom: 42px;
+    width: 84px;
+    height: 84px;
   }
   .seal-svg {
-    width: 88px;
-    height: 88px;
+    width: 78px;
+    height: 78px;
   }
-  .ticket-picker,
-  .f-row {
-    grid-template-columns: 1fr;
+  .seal-center {
+    width: 30px;
+    height: 30px;
+    font-size: 1.1rem;
   }
-  .club-form {
+  .hero-bottom-bar {
     flex-direction: column;
-    border-radius: 22px;
-    padding: 10px;
+    align-items: stretch;
+    gap: 18px;
+    padding-top: 16px;
+  }
+  .hero-claim h1 {
+    font-size: clamp(1.85rem, 8.8vw, 2.6rem);
+    line-height: 1.02;
+  }
+  .hero-claim p {
+    font-size: 0.88rem;
+    margin-top: 10px;
+  }
+  .hero-cta-cluster {
+    align-items: stretch;
+    gap: 12px;
+  }
+  .hero-cta-cluster .cta-pill {
+    width: 100%;
+  }
+  .hero-cta-cluster .cta-line {
+    align-self: center;
+    font-size: 0.74rem;
+  }
+
+  /* Ticker & Common Sections */
+  .ticker-band {
+    padding: 12px 0;
+  }
+  .ticker-track {
+    font-size: 0.74rem;
+    gap: 20px;
+  }
+  .section,
+  .alchemy-section {
+    padding: 56px 18px;
+  }
+  .section-topline {
+    gap: 8px 14px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+    padding-bottom: 12px;
+  }
+  .mono-tag {
+    font-size: 0.64rem;
+    letter-spacing: 0.14em;
+  }
+
+  /* Stage & Lookbook Mobile */
+  .stage-heading {
+    margin-bottom: 28px;
+    gap: 16px;
+  }
+  .stage-heading h2 {
+    font-size: clamp(1.75rem, 7.6vw, 2.4rem);
+  }
+  .stage-filters {
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .stage-filters::-webkit-scrollbar {
+    display: none;
+  }
+  .s-filter {
+    flex-shrink: 0;
+    padding: 8px 15px;
+    font-size: 0.7rem;
+  }
+  .live-stage {
+    border-radius: 20px;
+  }
+  .stage-info {
+    padding: 18px;
+  }
+  .stage-info h3 {
+    font-size: 1.25rem;
+  }
+  .stage-info p {
+    font-size: 0.86rem;
+    margin-bottom: 14px;
+  }
+  .stage-price {
+    font-size: 1.32rem;
+  }
+  .s-bar-row {
+    grid-template-columns: 80px 1fr 28px;
+    font-size: 0.66rem;
+  }
+  .stage-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .format-switch {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .fmt-btn {
+    flex: 1;
+    text-align: center;
+    padding: 10px 8px;
+  }
+  .stage-add {
+    width: 100%;
+    min-width: 0;
   }
   .index-row {
-    grid-template-columns: 38px 1fr auto;
+    grid-template-columns: 34px 1fr auto;
+    gap: 10px;
+    padding: 18px 6px;
+  }
+  .index-row:hover,
+  .index-row.active {
+    padding-left: 10px;
+  }
+  .row-num {
+    font-size: 1.2rem;
+  }
+  .row-main {
+    min-width: 0;
+  }
+  .row-main strong {
+    font-size: 0.96rem;
+  }
+  .row-main small {
+    font-size: 0.64rem;
+  }
+  .row-price {
+    font-size: 0.86rem;
+    white-space: nowrap;
   }
   .row-quick-add {
     display: none;
+  }
+
+  /* Blue Spread Mobile */
+  .blue-spread-grid {
+    min-height: 0;
+  }
+  .blue-photo {
+    aspect-ratio: 4 / 4;
+  }
+  .blue-corner-label {
+    bottom: 16px;
+    left: 16px;
+    padding: 9px 14px;
+  }
+  .blue-editorial {
+    padding: 40px 18px 52px;
+  }
+  .blue-title {
+    font-size: clamp(2.1rem, 9.5vw, 3rem);
+    margin: 12px 0 16px;
+  }
+  .blue-copy {
+    font-size: 0.92rem;
+    margin-bottom: 24px;
+  }
+  .spec-table div {
+    gap: 12px;
+    font-size: 0.82rem;
+  }
+  .spec-table dd {
+    text-align: right;
+  }
+  .blue-buy-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+  .blue-buy-row .cta-dark {
+    width: 100%;
+  }
+
+  /* Alchemy Mobile */
+  .alchemy-hero {
+    gap: 32px;
+    margin-bottom: 44px;
+  }
+  .alchemy-title-col h2 {
+    font-size: clamp(2rem, 8.8vw, 2.9rem);
+  }
+  .alchemy-title-col p {
+    font-size: 0.9rem;
+    margin-bottom: 24px;
+  }
+  .alchemy-metrics {
+    gap: 12px;
+    padding-top: 18px;
+  }
+  .metric strong {
+    font-size: 1.25rem;
+  }
+  .metric span {
+    font-size: 0.62rem;
+  }
+  .macro-tilt-wrap {
+    max-width: 340px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .crosshair {
+    font-size: 0.6rem;
+    padding: 5px 10px;
+    letter-spacing: 0.1em;
+  }
+  .ch-1 {
+    top: 12%;
+    left: 4%;
+  }
+  .ch-2 {
+    bottom: 12%;
+    right: 4%;
+  }
+  .explosion-cinema {
+    min-height: 360px;
+    border-radius: 20px;
+  }
+  .explosion-caption {
+    padding: 24px 20px;
+    gap: 12px;
+  }
+  .explosion-caption h3 {
+    font-size: clamp(1.6rem, 7.2vw, 2.2rem);
+  }
+  .explosion-caption .cta-pill {
+    width: 100%;
+  }
+
+  /* Ticket Builder Mobile */
+  .ticket-heading {
+    margin-bottom: 26px;
+  }
+  .ticket-heading h2 {
+    font-size: clamp(1.85rem, 8vw, 2.5rem);
+  }
+  .ticket-layout {
+    gap: 24px;
+  }
+  .ticket-picker {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .t-option {
+    padding: 11px 12px;
+    gap: 12px;
+  }
+  .t-opt-thumb {
+    width: 56px;
+    height: 56px;
+  }
+  .cinema-ticket {
+    padding: 22px 18px;
+    border-radius: 18px;
+  }
+  .seat {
+    gap: 10px;
+    padding: 10px 12px;
+  }
+  .seat.filled > div {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    text-align: right;
+  }
+  .seat.filled strong {
+    font-size: 0.82rem;
+    line-height: 1.2;
+  }
+
+  /* Reviews, Club & Footer Mobile */
+  .reviews-strip {
+    padding: 48px 18px;
+  }
+  .r-card p {
+    font-size: 1.18rem;
+  }
+  .club-section {
+    padding: 56px 18px;
+  }
+  .club-inner h2 {
+    font-size: clamp(1.7rem, 7.6vw, 2.4rem);
+    margin: 12px 0 24px;
+  }
+  .club-form {
+    flex-direction: column;
+    border-radius: 20px;
+    padding: 10px;
+    gap: 8px;
+  }
+  .club-form input {
+    width: 100%;
+    font-size: 16px;
+    padding: 12px 14px;
+    text-align: center;
+  }
+  .club-form button {
+    width: 100%;
+    padding: 14px 20px;
+  }
+  .site-footer {
+    padding: 48px 18px 24px;
+  }
+  .footer-top {
+    gap: 24px;
+    margin-bottom: 32px;
+  }
+  .footer-wordmark {
+    font-size: clamp(2.15rem, 11.4vw, 5.5rem);
+    margin-bottom: 18px;
+  }
+  .footer-bottom {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    font-size: 0.62rem;
+    gap: 6px;
+  }
+
+  /* Cart Drawer, Modal & Toasts Mobile */
+  .cart-drawer {
+    height: 100dvh;
+    width: 100vw;
+  }
+  .cart-head {
+    padding: 18px 16px;
+  }
+  .shipping-meter {
+    padding: 12px 16px;
+  }
+  .cart-items {
+    padding: 14px 16px;
+  }
+  .cart-footer {
+    padding: 14px 16px calc(18px + env(safe-area-inset-bottom));
+  }
+  .promo-form input,
+  .checkout-form input {
+    font-size: 16px;
+  }
+  .modal-backdrop {
+    padding: 12px;
+  }
+  .modal-card {
+    padding: 26px 18px;
+    max-height: 92dvh;
+    overflow-y: auto;
+    border-radius: 20px;
+  }
+  .modal-title {
+    font-size: 1.4rem;
+    padding-right: 32px;
+  }
+  .f-row {
+    grid-template-columns: 1fr;
+  }
+  .toast-stack {
+    bottom: 18px;
+    width: calc(100vw - 32px);
+    align-items: center;
+  }
+  .toast {
+    text-align: center;
+    max-width: 100%;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 390px) {
+  .hero-stage {
+    max-width: 290px;
+  }
+  .rotating-seal {
+    width: 74px;
+    height: 74px;
+    right: 6px;
+    bottom: 36px;
+  }
+  .seal-svg {
+    width: 68px;
+    height: 68px;
+  }
+  .alchemy-metrics {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .metric {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
   }
 }
