@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JUST A BITE — Haute Pop-Corn &amp; Atelier Gourmand</title>
+  <meta name="description" content="Maison française de haute pop-corn. Éclaté chaque matin à l'air chaud, nappé au chaudron en cuivre." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Unbounded:wght@400;600;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Film grain texture -->
+  <div class="grain" aria-hidden="true"></div>
+  <!-- Custom ambient spotlight -->
+  <div class="spotlight-cursor" id="spotlightCursor" aria-hidden="true"></div>
+
+  <!-- Minimal Corner Navigation -->
+  <header class="site-header" id="siteHeader">
+    <a href="#top" class="nav-brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span>JUST A BITE</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Navigation principale">
+      <a href="#catalogue"><span class="nav-idx">01</span> Saveurs</a>
+      <a href="#edition-bleue"><span class="nav-idx">02</span> Édition Bleue</a>
+      <a href="#alchimie"><span class="nav-idx">03</span> L'Alchimie</a>
+      <a href="#billetterie"><span class="nav-idx">04</span> Box Ciné</a>
+    </nav>
+
+    <div class="nav-right">
+      <button class="cart-btn" id="cartTrigger" type="button" aria-label="Ouvrir le panier">
+        <span class="cart-btn-txt">PANIER</span>
+        <span class="cart-count" id="cartBadge">0</span>
+      </button>
+      <button class="menu-toggle" id="mobileMenuBtn" type="button" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Fullscreen Mobile Overlay Menu -->
+  <div class="overlay-menu" id="mobileNav" aria-hidden="true">
+    <a href="#catalogue"><span>01</span> Saveurs Signatures</a>
+    <a href="#edition-bleue"><span>02</span> L'Édition Bleue</a>
+    <a href="#alchimie"><span>03</span> L'Alchimie du Pop</a>
+    <a href="#billetterie"><span>04</span> Billetterie Trio</a>
+    <a href="#club"><span>05</span> Club VIP (-15%)</a>
+  </div>
+
+  <main id="top">
+    <!-- =====================================
+         HERO — KINETIC EDITORIAL POSTER
+         ===================================== -->
+    <section class="hero">
+      <canvas id="dustCanvas" class="dust-canvas" aria-hidden="true"></canvas>
+
+      <div class="hero-meta-top">
+        <span>ATELIER FRANÇAIS — N°01</span>
+        <span>ÉCLATÉ À LA MAIN • 215°C</span>
+      </div>
+
+      <!-- Giant Background Display Type -->
+      <div class="hero-giant-bg" aria-hidden="true">
+        <span class="giant-line line-left">CRISP</span>
+        <span class="giant-line line-right"><em>golden</em></span>
+      </div>
+
+      <!-- Center Poster Frame -->
+      <div class="hero-stage">
+        <div class="hero-poster" id="heroPoster">
+          <img src="assets/hero-just-a-bite.jpg" alt="Sac géant de pop-corn caramel chocolat Just a bite" />
+          <div class="poster-frame-caption">
+            <span>FIG. 01</span>
+            <span>CARAMEL &amp; CHOCOLAT COULANT</span>
+          </div>
+        </div>
+
+        <!-- Rotating Seal Stamp -->
+        <button type="button" class="rotating-seal" data-quick-add="caramel-choco" aria-label="Commander Caramel & Chocolat">
+          <svg viewBox="0 0 120 120" class="seal-svg" aria-hidden="true">
+            <defs>
+              <path id="sealCircle" d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0" />
+            </defs>
+            <text>
+              <textPath href="#sealCircle" startOffset="0%">
+                COMMANDER • BEST-SELLER • 11,90€ •
+              </textPath>
+            </text>
+          </svg>
+          <span class="seal-center">+</span>
+        </button>
+      </div>
+
+      <!-- Foreground Headline & Actions -->
+      <div class="hero-bottom-bar">
+        <div class="hero-claim">
+          <h1>
+            Haute <em>Pop-Corn</em><br />
+            Maison.
+          </h1>
+          <p>Du maïs français sans OGM, soufflé à l'air chaud et nappé à la main de caramel ambré au chaudron en cuivre.</p>
+        </div>
+
+        <div class="hero-cta-cluster">
+          <a href="#catalogue" class="cta-pill">
+            <span>Explorer la collection</span>
+            <span class="cta-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a href="#billetterie" class="cta-line">Composer ma Box Ciné (−15%)</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Diagonal Kinetic Ticker -->
+    <div class="ticker-band" aria-hidden="true">
+      <div class="ticker-track">
+        <span>MAÏS SANS OGM</span><i>◆</i>
+        <span>CARAMEL CUIT AU CHAUDRON</span><i>◆</i>
+        <span>LIVRAISON OFFERTE DÈS 35€</span><i>◆</i>
+        <span>CODE : POP15 (−15%)</span><i>◆</i>
+        <span>ZÉRO HUILE DE PALME</span><i>◆</i>
+        <span>MAÏS SANS OGM</span><i>◆</i>
+        <span>CARAMEL CUIT AU CHAUDRON</span><i>◆</i>
+        <span>LIVRAISON OFFERTE DÈS 35€</span><i>◆</i>
+        <span>CODE : POP15 (−15%)</span><i>◆</i>
+        <span>ZÉRO HUILE DE PALME</span><i>◆</i>
+      </div>
+    </div>
+
+    <!-- =====================================
+         SECTION 01 — INTERACTIVE FLAVOR STAGE
+         ===================================== -->
+    <section class="section stage-section" id="catalogue">
+      <div class="section-topline">
+        <span class="mono-tag">(01) — LA CARTE</span>
+        <span class="mono-tag">06 RECETTES SIGNATURES</span>
+      </div>
+
+      <div class="stage-heading reveal">
+        <h2>Sélectionnez votre <em>obsession.</em></h2>
+        <div class="stage-filters" role="tablist" aria-label="Filtrer les saveurs">
+          <button type="button" class="s-filter active" data-filter="all">Toutes</button>
+          <button type="button" class="s-filter" data-filter="sucre">Sucrées</button>
+          <button type="button" class="s-filter" data-filter="sale">Salées</button>
+          <button type="button" class="s-filter" data-filter="edition">Éditions</button>
+        </div>
+      </div>
+
+      <div class="lookbook-grid">
+        <!-- Left: Giant Live Poster Preview -->
+        <div class="live-stage reveal" id="liveStage">
+          <div class="stage-img-box">
+            <img id="stageImg" src="assets/hero-just-a-bite.jpg" alt="Saveur sélectionnée" />
+            <span class="stage-num" id="stageNum">01</span>
+            <span class="stage-badge" id="stageBadge">BEST-SELLER</span>
+          </div>
+
+          <div class="stage-info">
+            <div class="stage-meta-row">
+              <span class="mono-tag" id="stageCat">SUCRÉ • SIGNATURE</span>
+              <span class="stage-price" id="stagePrice">11,90€</span>
+            </div>
+
+            <h3 id="stageTitle">Caramel &amp; Chocolat Coulant</h3>
+            <p id="stageDesc">Caramel ambré cuit au chaudron et nappage généreux au chocolat noir grand cru 70%.</p>
+
+            <!-- Minimalist Tasting Bars -->
+            <div class="stage-bars" id="stageBars"></div>
+
+            <div class="stage-controls">
+              <div class="format-switch" role="group" aria-label="Choisir le format">
+                <button type="button" class="fmt-btn" data-size="s">120g</button>
+                <button type="button" class="fmt-btn active" data-size="m">350g</button>
+                <button type="button" class="fmt-btn" data-size="l">700g</button>
+              </div>
+              <button type="button" class="cta-pill stage-add" id="stageAddBtn">
+                <span>Ajouter au panier</span>
+                <span class="cta-arrow">+</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Editorial Index Menu -->
+        <div class="index-menu reveal" id="indexMenu" aria-label="Liste des saveurs">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================
+         SECTION 02 — FULL-BLEED BLUE EDITION
+         ===================================== -->
+    <section class="blue-spread" id="edition-bleue">
+      <div class="blue-spread-grid">
+        <div class="blue-photo reveal">
+          <img src="assets/bucket-blue.jpg" alt="Seau bleu et crème explosant de pop-corn au beurre doré" />
+          <div class="blue-corner-label">
+            <span>COLLECTOR</span>
+            <strong>N°02 / 2026</strong>
+          </div>
+        </div>
+
+        <div class="blue-editorial reveal">
+          <span class="mono-tag dark-tag">(02) — ÉDITION LIMITÉE</span>
+          <h2 class="blue-title">
+            L'Éclat<br />
+            <em>Beurre Bleu.</em>
+          </h2>
+          <p class="blue-copy">
+            Inspiré des grands cinémas art déco. Du beurre baratté français fouetté, un grain papillon ultra-léger et des cristaux de fleur de sel de Guérande dans un seau rayé réutilisable.
+          </p>
+
+          <dl class="spec-table">
+            <div><dt>ORIGINE</dt><dd>Beurre &amp; Maïs de France</dd></div>
+            <div><dt>SEL</dt><dd>Fleur de sel de Guérande</dd></div>
+            <div><dt>POIDS</dt><dd>Seau hermétique 350g</dd></div>
+            <div><dt>CROQUANT</dt><dd>98 / 100 — Aérien</dd></div>
+          </dl>
+
+          <div class="blue-buy-row">
+            <div class="blue-price">
+              <small>PRIX COLLECTOR</small>
+              <strong>10,90€</strong>
+            </div>
+            <button type="button" class="cta-dark" data-quick-add="beurre-bleu">
+              <span>Ajouter le Seau Bleu</span>
+              <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================
+         SECTION 03 — DARKROOM ALCHEMY
+         ===================================== -->
+    <section class="alchemy-section" id="alchimie">
+      <div class="section-topline">
+        <span class="mono-tag">(03) — L'ALCHIMIE</span>
+        <span class="mono-tag">PRÉCISION &amp; CHALEUR</span>
+      </div>
+
+      <div class="alchemy-hero">
+        <div class="alchemy-title-col reveal">
+          <h2>
+            Un grain.<br />
+            <em>215 degrés.</em><br />
+            L'explosion.
+          </h2>
+          <p>
+            Nous n'utilisons ni huile de palme, ni arômes de synthèse. Uniquement la tension parfaite de la vapeur dans un grain français sélectionné à la main.
+          </p>
+
+          <div class="alchemy-metrics">
+            <div class="metric">
+              <strong>215°C</strong>
+              <span>Air chaud pulsé</span>
+            </div>
+            <div class="metric">
+              <strong>0.02s</strong>
+              <span>Temps d'éclat</span>
+            </div>
+            <div class="metric">
+              <strong>60j</strong>
+              <span>Croquant scellé</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="alchemy-macro-col reveal">
+          <div class="macro-tilt-wrap" id="macroTilt">
+            <img src="assets/macro-kernel.jpg" alt="Grain de pop-corn doré en macro sur fond noir absolu" class="macro-void-img" />
+            <div class="crosshair ch-1" aria-hidden="true">+<span>CROQUANT 99%</span></div>
+            <div class="crosshair ch-2" aria-hidden="true">+<span>CŒUR AMBRÉ</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panoramic Explosion Strip -->
+      <div class="explosion-cinema reveal">
+        <img src="assets/pop-explosion.jpg" alt="Explosion de grains de maïs en pop-corn sur fond noir" />
+        <div class="explosion-caption">
+          <span class="mono-tag">FRAÎCHEUR EXTRÊME</span>
+          <h3>Éclaté à l'aube. <em>Livré chez vous.</em></h3>
+          <a href="#catalogue" class="cta-pill">Commander maintenant <span class="cta-arrow">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================
+         SECTION 04 — CINEMA TICKET BOX BUILDER
+         ===================================== -->
+    <section class="section ticket-section" id="billetterie">
+      <div class="section-topline">
+        <span class="mono-tag">(04) — BILLETTERIE GOURMANDE</span>
+        <span class="mono-tag">OFFRE −15% • LIVRAISON INCLUSE</span>
+      </div>
+
+      <div class="ticket-heading reveal">
+        <h2>Votre <em>Box Ciné Trio</em></h2>
+        <p>Choisissez 3 saveurs (3 × 200g) pour composer votre billet de soirée cinéma.</p>
+      </div>
+
+      <div class="ticket-layout reveal">
+        <!-- Flavor Selector Tiles -->
+        <div class="ticket-picker" id="bundlePicker"></div>
+
+        <!-- Perforated Cinema Ticket -->
+        <aside class="cinema-ticket" aria-label="Votre billet Box Ciné">
+          <div class="ticket-top">
+            <div class="ticket-brand">
+              <span>ADMIT THREE</span>
+              <strong>JUST A BITE®</strong>
+            </div>
+            <span class="ticket-code">N° 026-TRIO</span>
+          </div>
+
+          <div class="ticket-divider" aria-hidden="true"></div>
+
+          <div class="ticket-seats" id="bundleSlots">
+            <div class="seat empty"><span>SIÈGE 01</span><em>Libre</em></div>
+            <div class="seat empty"><span>SIÈGE 02</span><em>Libre</em></div>
+            <div class="seat empty"><span>SIÈGE 03</span><em>Libre</em></div>
+          </div>
+
+          <div class="ticket-divider" aria-hidden="true"></div>
+
+          <div class="ticket-bottom">
+            <div class="ticket-pricing">
+              <span class="t-old">35,20€</span>
+              <strong class="t-new">29,90€</strong>
+            </div>
+            <span class="t-count" id="bundleCount">0 / 3</span>
+          </div>
+
+          <button type="button" class="cta-dark ticket-btn" id="addBundleBtn" disabled>
+            Choisir 3 saveurs
+          </button>
+
+          <div class="ticket-barcode" aria-hidden="true"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =====================================
+         PRESS & REVIEWS STRIP
+         ===================================== -->
+    <section class="reviews-strip">
+      <div class="reviews-grid">
+        <blockquote class="r-card reveal">
+          <span class="r-stars">★★★★★</span>
+          <p>« Le Caramel &amp; Chocolat est indécent. On a ouvert le seau à 21h, à 21h18 il n'y avait plus une miette. »</p>
+          <footer><strong>Sofia L.</strong> — Paris</footer>
+        </blockquote>
+        <blockquote class="r-card reveal">
+          <span class="r-stars">★★★★★</span>
+          <p>« L'Édition Beurre Bleu rappelle les cinémas new-yorkais, avec un croquant français incomparable. »</p>
+          <footer><strong>Thomas M.</strong> — Lyon</footer>
+        </blockquote>
+        <blockquote class="r-card reveal">
+          <span class="r-stars">★★★★★</span>
+          <p>« Un packaging digne d'une maison de parfum et une Box Ciné Trio parfaite pour offrir. »</p>
+          <footer><strong>Inès K.</strong> — Bordeaux</footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- =====================================
+         VIP CLUB NEWSLETTER
+         ===================================== -->
+    <section class="club-section" id="club">
+      <div class="club-inner reveal">
+        <span class="mono-tag">(05) — LE CLUB</span>
+        <h2>−15% sur votre <em>première bouchée.</em></h2>
+        <form class="club-form" id="newsletterForm" novalidate>
+          <input type="email" id="newsletterEmail" placeholder="votre@email.com" aria-label="Adresse e-mail" required />
+          <button type="submit">Obtenir le code ↗</button>
+        </form>
+        <p class="club-feedback" id="newsletterFeedback" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Oversized Closing Footer -->
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div>
+        <h4>Navigation</h4>
+        <a href="#catalogue">Saveurs</a>
+        <a href="#edition-bleue">Édition Bleue</a>
+        <a href="#alchimie">L'Alchimie</a>
+        <a href="#billetterie">Box Ciné Trio</a>
+      </div>
+      <div>
+        <h4>Maison</h4>
+        <span>Maïs français sans OGM</span>
+        <span>Expédition sous 24h</span>
+        <span>Livraison offerte dès 35€</span>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <a href="mailto:bonjour@justabite-pop.fr">bonjour@justabite-pop.fr</a>
+        <span>Instagram • @justabite.pop</span>
+        <span>Code privilège : POP15</span>
+      </div>
+    </div>
+
+    <div class="footer-wordmark" aria-hidden="true">JUST A <em>BITE</em></div>
+
+    <div class="footer-bottom">
+      <span>© 2026 JUST A BITE — HAUTE POP-CORN MAISON</span>
+      <span>CB • VISA • MASTERCARD • APPLE PAY</span>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Minimal Cart Drawer -->
+  <div class="drawer-backdrop" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Panier" aria-hidden="true">
+    <div class="cart-head">
+      <div>
+        <span class="mono-tag">VOTRE SÉLECTION</span>
+        <h3 id="cartSubtitle">0 article</h3>
+      </div>
+      <button type="button" class="close-x" id="closeCartBtn" aria-label="Fermer le panier">✕</button>
+    </div>
+
+    <div class="shipping-meter">
+      <p id="shippingText">Plus que <strong>35,00€</strong> pour la livraison offerte</p>
+      <div class="meter-track"><div class="meter-fill" id="shippingFill"></div></div>
+    </div>
+
+    <div class="cart-items" id="cartItems"></div>
+
+    <div class="cart-footer" id="cartFooter">
+      <form class="promo-form" id="promoForm">
+        <input type="text" id="promoInput" placeholder="Code promo (ex: POP15)" aria-label="Code promo" />
+        <button type="submit">OK</button>
+      </form>
+      <p class="promo-msg" id="promoMsg"></p>
+
+      <div class="cart-totals">
+        <div><span>Sous-total</span><span id="cartSubtotal">0,00€</span></div>
+        <div id="discountRow" hidden class="discount-line"><span>Code POP15 (−15%)</span><span id="cartDiscount">-0,00€</span></div>
+        <div><span>Livraison</span><span id="cartShipping">4,90€</span></div>
+        <div class="total-grand"><span>TOTAL</span><span id="cartTotal">0,00€</span></div>
+      </div>
+
+      <button type="button" class="cta-pill btn-full" id="checkoutBtn">
+        <span>Valider la commande</span>
+        <span class="cta-arrow">↗</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Checkout Modal -->
+  <div class="modal-backdrop" id="checkoutModalBackdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+      <button type="button" class="close-x modal-x" id="closeCheckoutModal" aria-label="Fermer">✕</button>
+      <div id="checkoutContent">
+        <span class="mono-tag">FINALISATION</span>
+        <h3 id="checkoutTitle" class="modal-title">Dernière étape avant <em>le craquage.</em></h3>
+        <form class="checkout-form" id="checkoutForm">
+          <div class="f-row">
+            <label>Prénom &amp; Nom<input type="text" required placeholder="Camille Dupont" /></label>
+            <label>Téléphone<input type="tel" required placeholder="06 12 34 56 78" /></label>
+          </div>
+          <label>Adresse de livraison<input type="text" required placeholder="24 rue des Gourmands" /></label>
+          <div class="f-row">
+            <label>Ville<input type="text" required placeholder="Paris" /></label>
+            <label>Code postal<input type="text" required placeholder="75011" /></label>
+          </div>
+          <div class="checkout-total-bar">
+            <span>Total à régler</span>
+            <strong id="checkoutTotalAmount">0,00€</strong>
+          </div>
+          <button type="submit" class="cta-pill btn-full">
+            <span>Confirmer la commande</span>
+            <span class="cta-arrow">↗</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-stack" id="toastContainer" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
